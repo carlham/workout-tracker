@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 /*
- * Design: a training logbook. Paper, ink rules, square corners, condensed display type for
+ * Design: a training logbook. Light paper (or chalkboard in dark mode), ink rules, square corners, condensed display type for
  * headings, mono for numbers and labels, and one signal colour. Restyle by editing these tokens.
  */
 :root {
-  --background: #ece6d6; /* paper */
-  --surface: #f6f1e4;
+  --background: #f4f4f2; /* whitesmoke paper */
+  --surface: #fbfbfa;
   --foreground: #1b1915; /* ink */
   --muted: #6d665a;
   --border: #1b1915;
-  --rule: rgb(27 25 21 / 0.18); /* faint lines */
+  --rule: rgb(27 25 21 / 0.16); /* faint lines */
   --primary: #d63a0f; /* signal vermilion */
-  --primary-foreground: #fff8ee;
+  --primary-foreground: #fffaf5;
   --danger: #b3261e;
   --success: #2f6b3a;
+  color-scheme: light;
 }
 
+/* Dark follows the system unless the user picked a theme with the toggle (data-theme on <html>) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #151411; /* blackboard */
     --surface: #1d1b17;
     --foreground: #ece6d6; /* chalk */
@@ -29,7 +31,22 @@
     --primary-foreground: #151411;
     --danger: #ff7a70;
     --success: #7cc58a;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #151411; /* blackboard */
+  --surface: #1d1b17;
+  --foreground: #ece6d6; /* chalk */
+  --muted: #9a9384;
+  --border: #ece6d6;
+  --rule: rgb(236 230 214 / 0.16);
+  --primary: #ff6a3d;
+  --primary-foreground: #151411;
+  --danger: #ff7a70;
+  --success: #7cc58a;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -56,9 +73,6 @@
 
 body {
   background-color: var(--background);
-  /* faint dot grid, like graph paper */
-  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
-  background-size: 22px 22px;
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;

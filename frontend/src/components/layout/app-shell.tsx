@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/states";
 import { useAuth } from "@/features/auth/auth-provider";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -56,6 +57,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <span className="label hidden sm:inline">{user.username}</span>
             <Button variant="secondary" size="sm" onClick={() => logout()}>
               Log out
