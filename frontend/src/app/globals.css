@@ -11,7 +11,8 @@
   --muted: #6d665a;
   --border: #1b1915;
   --rule: rgb(27 25 21 / 0.16); /* faint lines */
-  --primary: #d63a0f; /* signal vermilion */
+  --primary: #d63a0f; /* signal vermilion, used for accents and text */
+  --primary-solid: #d63a0f; /* fill behind light text: buttons, badges */
   --primary-foreground: #fffaf5;
   --danger: #b3261e;
   --success: #2f6b3a;
@@ -27,8 +28,9 @@
     --muted: #9a9384;
     --border: #ece6d6;
     --rule: rgb(236 230 214 / 0.16);
-    --primary: #ff6a3d;
-    --primary-foreground: #151411;
+    --primary: #ff6a3d; /* bright accent on dark */
+    --primary-solid: #c8340a; /* deeper fill, so light text reads without glare */
+    --primary-foreground: #fffaf5;
     --danger: #ff7a70;
     --success: #7cc58a;
     color-scheme: dark;
@@ -42,8 +44,9 @@
   --muted: #9a9384;
   --border: #ece6d6;
   --rule: rgb(236 230 214 / 0.16);
-  --primary: #ff6a3d;
-  --primary-foreground: #151411;
+  --primary: #ff6a3d; /* bright accent on dark */
+  --primary-solid: #c8340a; /* deeper fill, so light text reads without glare */
+  --primary-foreground: #fffaf5;
   --danger: #ff7a70;
   --success: #7cc58a;
   color-scheme: dark;
@@ -57,6 +60,7 @@
   --color-border: var(--border);
   --color-rule: var(--rule);
   --color-primary: var(--primary);
+  --color-primary-solid: var(--primary-solid);
   --color-primary-foreground: var(--primary-foreground);
   --color-danger: var(--danger);
   --color-success: var(--success);
@@ -107,6 +111,6 @@ h3 {
 }
 
 ::selection {
-  background: var(--primary);
+  background: var(--primary-solid);
   color: var(--primary-foreground);
 }

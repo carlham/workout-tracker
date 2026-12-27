@@ -5,7 +5,7 @@ type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
-  primary: "border-border bg-primary text-primary-foreground hover:brightness-110",
+  primary: "border-border bg-primary-solid text-primary-foreground hover:brightness-110",
   secondary: "border-border bg-transparent hover:bg-foreground hover:text-background",
   danger: "border-danger bg-transparent text-danger hover:bg-danger hover:text-background",
   ghost: "border-transparent hover:border-border",
@@ -29,7 +29,7 @@ export function Button({ variant = "primary", size = "md", loading, className, d
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2 border-2 font-display font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40",
+        "inline-flex items-center justify-center gap-2 border-2 font-display font-extrabold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40",
         variants[variant],
         sizes[size],
         className,

@@ -9,7 +9,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 export function Badge({ className, tone = "neutral", ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: "neutral" | "primary" | "success" }) {
   const tones = {
     neutral: "border-foreground/40 text-foreground",
-    primary: "border-primary bg-primary text-primary-foreground",
+    primary: "border-primary-solid bg-primary-solid text-primary-foreground",
     success: "border-success text-success",
   };
   return (
