@@ -40,7 +40,7 @@ export function TemplateList() {
             aria-selected={tab === value}
             onClick={() => setTab(value)}
             className={cn(
-              "-mb-px border-b-2 px-4 py-2 text-sm font-medium",
+              "-mb-px border-b-2 px-4 py-2 font-mono text-xs font-medium uppercase tracking-widest",
               tab === value ? "border-primary text-primary" : "border-transparent text-muted hover:text-foreground",
             )}
           >
@@ -81,10 +81,10 @@ function TemplateGrid({
       <ul className="grid gap-3 sm:grid-cols-2">
         {query.data.content.map((template) => (
           <li key={template.id}>
-            <Link href={`/templates/${template.id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-              <Card className="h-full transition hover:border-primary">
+            <Link href={`/templates/${template.id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
+              <Card className="h-full lift">
                 <div className="mb-1 flex items-start justify-between gap-2">
-                  <h2 className="font-medium">{template.name}</h2>
+                  <h2 className="text-2xl">{template.name}</h2>
                   {template.isPublic && <Badge tone="primary">Public</Badge>}
                 </div>
                 {template.comment && <p className="mb-2 line-clamp-2 text-sm text-muted">{template.comment}</p>}

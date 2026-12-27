@@ -1,29 +1,34 @@
 @import "tailwindcss";
 
-/* Design tokens. Restyling the app mostly means changing these values. */
+/*
+ * Design: a training logbook. Paper, ink rules, square corners, condensed display type for
+ * headings, mono for numbers and labels, and one signal colour. Restyle by editing these tokens.
+ */
 :root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --danger: #dc2626;
-  --success: #16a34a;
+  --background: #ece6d6; /* paper */
+  --surface: #f6f1e4;
+  --foreground: #1b1915; /* ink */
+  --muted: #6d665a;
+  --border: #1b1915;
+  --rule: rgb(27 25 21 / 0.18); /* faint lines */
+  --primary: #d63a0f; /* signal vermilion */
+  --primary-foreground: #fff8ee;
+  --danger: #b3261e;
+  --success: #2f6b3a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1120;
-    --surface: #111a2e;
-    --foreground: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #243049;
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
-    --danger: #f87171;
-    --success: #4ade80;
+    --background: #151411; /* blackboard */
+    --surface: #1d1b17;
+    --foreground: #ece6d6; /* chalk */
+    --muted: #9a9384;
+    --border: #ece6d6;
+    --rule: rgb(236 230 214 / 0.16);
+    --primary: #ff6a3d;
+    --primary-foreground: #151411;
+    --danger: #ff7a70;
+    --success: #7cc58a;
   }
 }
 
@@ -33,16 +38,61 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-rule: var(--rule);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-danger: var(--danger);
   --color-success: var(--success);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  /* Square everything; only dots and avatars stay round */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* faint dot grid, like graph paper */
+  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Cards that are links: lift on a hard offset shadow instead of a soft glow */
+.lift {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--primary);
+}
+
+/* Small uppercase mono label, used for section markers and stat captions */
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }

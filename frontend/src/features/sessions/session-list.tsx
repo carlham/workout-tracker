@@ -47,11 +47,11 @@ export function SessionList() {
               const stats = sessionStats(session);
               return (
                 <li key={session.id}>
-                  <Link href={`/sessions/${session.id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-                    <Card className="transition hover:border-primary">
+                  <Link href={`/sessions/${session.id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
+                    <Card className="lift">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <h2 className="font-medium">{session.name || "Workout"}</h2>
+                          <h2 className="text-2xl">{session.name || "Workout"}</h2>
                           <p className="text-sm text-muted">{formatDateTime(session.performedAt)}</p>
                         </div>
                         <div className="flex gap-2">

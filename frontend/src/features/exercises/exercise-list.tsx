@@ -87,10 +87,10 @@ export function ExerciseList() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {filtered.map((exercise) => (
             <li key={exercise.id}>
-              <Link href={`/exercises/${exercise.id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-                <Card className="h-full transition hover:border-primary">
+              <Link href={`/exercises/${exercise.id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
+                <Card className="h-full lift">
                   <div className="mb-2 flex items-start justify-between gap-2">
-                    <h2 className="font-medium">{exercise.name}</h2>
+                    <h2 className="text-2xl">{exercise.name}</h2>
                     {!exercise.preset && <Badge tone="success">Mine</Badge>}
                   </div>
                   <MuscleBadges exercise={exercise} />

@@ -5,15 +5,15 @@ type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-primary-foreground hover:opacity-90",
-  secondary: "border border-border bg-surface hover:bg-border/40",
-  danger: "bg-danger text-white hover:opacity-90",
-  ghost: "hover:bg-border/40",
+  primary: "border-border bg-primary text-primary-foreground hover:brightness-110",
+  secondary: "border-border bg-transparent hover:bg-foreground hover:text-background",
+  danger: "border-danger bg-transparent text-danger hover:bg-danger hover:text-background",
+  ghost: "border-transparent hover:border-border",
 };
 
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  md: "h-10 px-5 text-base",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -29,7 +29,7 @@ export function Button({ variant = "primary", size = "md", loading, className, d
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 border-2 font-display font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40",
         variants[variant],
         sizes[size],
         className,

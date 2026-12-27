@@ -79,9 +79,9 @@ function SessionView({ session }: { session: Session }) {
           ["Exercises", String(stats.exercises)],
           ["Volume", formatVolume(stats.volumeKg)],
         ].map(([label, value]) => (
-          <Card key={label} className="text-center">
-            <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-            <dd className="text-xl font-semibold">{value}</dd>
+          <Card key={label} className="text-left">
+            <dt className="label">{label}</dt>
+            <dd className="font-mono text-3xl font-semibold">{value}</dd>
           </Card>
         ))}
       </dl>

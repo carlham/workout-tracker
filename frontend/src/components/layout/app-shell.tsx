@@ -35,10 +35,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b-2 border-border bg-background">
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
-          <Link href="/" className="font-semibold tracking-tight">
-            Workout Tracker
+          <Link href="/" className="font-display text-2xl font-extrabold uppercase leading-none tracking-wide">
+            Workout<span className="text-primary">/</span>Log
           </Link>
           <nav aria-label="Main" className="flex flex-1 gap-1 overflow-x-auto">
             {links.map((link) => (
@@ -47,8 +47,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 href={link.href}
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-sm font-medium hover:bg-border/40",
-                  isActive(pathname, link.href) && "bg-primary/10 text-primary",
+                  "border-b-2 border-transparent px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-widest hover:border-foreground/40",
+                  isActive(pathname, link.href) && "border-primary text-primary hover:border-primary",
                 )}
               >
                 {link.label}
@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-muted sm:inline">{user.username}</span>
+            <span className="label hidden sm:inline">{user.username}</span>
             <Button variant="secondary" size="sm" onClick={() => logout()}>
               Log out
             </Button>

@@ -69,7 +69,7 @@ export function TemplateForm({ initialValues = emptyTemplateValues, submitLabel,
       </Card>
 
       <section aria-labelledby="exercises-heading" className="flex flex-col gap-3">
-        <h2 id="exercises-heading" className="text-lg font-semibold">
+        <h2 id="exercises-heading" className="text-3xl">
           Exercises
         </h2>
         {typeof errors.exercises?.message === "string" && <p role="alert" className="text-sm text-danger">{errors.exercises.message}</p>}

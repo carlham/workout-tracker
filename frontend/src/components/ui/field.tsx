@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from "@/lib/utils";
 
 const controlClass =
-  "w-full rounded-md border border-border bg-surface px-3 text-sm placeholder:text-muted focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60 aria-[invalid=true]:border-danger";
+  "w-full border-2 border-border bg-surface px-3 text-sm placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 aria-[invalid=true]:border-danger";
 
 interface FieldProps {
   label: string;
@@ -17,7 +17,7 @@ function Field({ label, error, hint, className, children }: FieldProps & { child
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="label">
         {label}
       </label>
       {children({ id, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
@@ -78,7 +78,7 @@ export const Checkbox = forwardRef<HTMLInputElement, { label: string; hint?: str
   const id = useId();
   return (
     <div className={cn("flex items-start gap-2", className)}>
-      <input id={id} ref={ref} type="checkbox" className="mt-1 size-4 accent-primary" {...props} />
+      <input id={id} ref={ref} type="checkbox" className="mt-1 size-4 accent-[var(--primary)]" {...props} />
       <label htmlFor={id} className="text-sm">
         <span className="font-medium">{label}</span>
         {hint && <span className="block text-muted">{hint}</span>}

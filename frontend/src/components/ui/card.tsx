@@ -2,24 +2,30 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-lg border border-border bg-surface p-4 shadow-sm", className)} {...props} />;
+  return <div className={cn("border border-border bg-surface p-4", className)} {...props} />;
 }
 
+/** A stamped label: outlined by default, solid for emphasis. */
 export function Badge({ className, tone = "neutral", ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: "neutral" | "primary" | "success" }) {
   const tones = {
-    neutral: "bg-border/60 text-foreground",
-    primary: "bg-primary/15 text-primary",
-    success: "bg-success/15 text-success",
+    neutral: "border-foreground/40 text-foreground",
+    primary: "border-primary bg-primary text-primary-foreground",
+    success: "border-success text-success",
   };
-  return <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium", tones[tone], className)} {...props} />;
+  return (
+    <span
+      className={cn("inline-flex items-center border px-1.5 py-0.5 font-mono text-[0.68rem] font-medium uppercase tracking-wider", tones[tone], className)}
+      {...props}
+    />
+  );
 }
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-border pb-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+        <h1 className="text-5xl sm:text-6xl">{title}</h1>
+        {description && <p className="mt-2 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -28,8 +34,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function EmptyState({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border px-6 py-12 text-center">
-      <p className="font-medium">{title}</p>
+    <div className="flex flex-col items-center gap-2 border-2 border-dashed border-foreground/40 px-6 py-12 text-center">
+      <p className="font-display text-2xl font-bold uppercase">{title}</p>
       {description && <p className="max-w-md text-sm text-muted">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>

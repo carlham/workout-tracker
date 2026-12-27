@@ -98,13 +98,13 @@ function TemplateView({ template }: { template: Template }) {
             <li key={item.position}>
               <Card className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-border/60 text-sm font-medium">{index + 1}</span>
+                  <span className="flex size-9 items-center justify-center border-2 border-border font-mono text-sm font-semibold">{index + 1}</span>
                   <Link href={`/exercises/${item.exerciseId}`} className="font-medium hover:underline">
                     {item.exerciseName}
                   </Link>
                 </div>
                 <div className="text-right text-sm">
-                  <p className="font-medium">{formatTarget(item)}</p>
+                  <p className="font-mono font-semibold">{formatTarget(item)}</p>
                   {item.restSeconds != null && <p className="text-muted">Rest {formatDuration(item.restSeconds)}</p>}
                 </div>
               </Card>

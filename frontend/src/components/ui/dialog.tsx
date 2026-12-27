@@ -19,11 +19,11 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
       ref={ref}
       onClose={onClose}
       onClick={(event) => event.target === ref.current && onClose()}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-border bg-surface p-0 text-foreground backdrop:bg-black/50"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] border-2 border-border bg-surface p-0 text-foreground shadow-[6px_6px_0_var(--primary)] backdrop:bg-black/60"
     >
       {open && (
         <div className="p-6">
-          <h2 className="mb-4 text-lg font-semibold">{title}</h2>
+          <h2 className="mb-4 text-3xl">{title}</h2>
           {children}
         </div>
       )}

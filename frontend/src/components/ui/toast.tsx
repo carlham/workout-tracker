@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              "pointer-events-auto rounded-md px-4 py-2 text-sm font-medium text-white shadow-lg",
+              "pointer-events-auto border-2 border-border px-4 py-2 font-mono text-sm font-medium text-background shadow-[4px_4px_0_var(--foreground)]",
               toast.tone === "success" ? "bg-success" : "bg-danger",
             )}
           >

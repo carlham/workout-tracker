@@ -30,10 +30,10 @@ export function Dashboard() {
       <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
         <section aria-labelledby="recent-heading">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="recent-heading" className="text-lg font-semibold">
-              Recent workouts
+            <h2 id="recent-heading" className="text-3xl">
+              <span className="label mr-2 align-middle">01</span>Recent workouts
             </h2>
-            <Link href="/sessions" className="text-sm font-medium text-primary hover:underline">
+            <Link href="/sessions" className="label hover:text-primary">
               View all{sessions.data ? ` (${sessions.data.totalElements})` : ""}
             </Link>
           </div>
@@ -49,10 +49,10 @@ export function Dashboard() {
                 const stats = sessionStats(session);
                 return (
                   <li key={session.id}>
-                    <Link href={`/sessions/${session.id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-                      <Card className="flex items-center justify-between gap-3 transition hover:border-primary">
+                    <Link href={`/sessions/${session.id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
+                      <Card className="flex items-center justify-between gap-3 lift">
                         <div>
-                          <p className="font-medium">{session.name || "Workout"}</p>
+                          <p className="font-display text-xl font-bold uppercase">{session.name || "Workout"}</p>
                           <p className="text-sm text-muted">{formatDateTime(session.performedAt)}</p>
                         </div>
                         <div className="flex gap-2">
@@ -70,10 +70,10 @@ export function Dashboard() {
 
         <section aria-labelledby="templates-heading">
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="templates-heading" className="text-lg font-semibold">
-              Your templates
+            <h2 id="templates-heading" className="text-3xl">
+              <span className="label mr-2 align-middle">02</span>Your templates
             </h2>
-            <Link href="/templates" className="text-sm font-medium text-primary hover:underline">
+            <Link href="/templates" className="label hover:text-primary">
               View all
             </Link>
           </div>
@@ -95,9 +95,9 @@ export function Dashboard() {
             <ul className="flex flex-col gap-3">
               {templates.data.content.map((template) => (
                 <li key={template.id}>
-                  <Link href={`/templates/${template.id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-                    <Card className="transition hover:border-primary">
-                      <p className="font-medium">{template.name}</p>
+                  <Link href={`/templates/${template.id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
+                    <Card className="lift">
+                      <p className="font-display text-xl font-bold uppercase">{template.name}</p>
                       <p className="text-sm text-muted">{template.exercises.length} exercises</p>
                     </Card>
                   </Link>

@@ -32,8 +32,8 @@ export function LoginForm() {
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   return (
-    <Card className="w-full max-w-sm">
-      <h1 className="mb-1 text-xl font-semibold">Log in</h1>
+    <Card className="w-full max-w-sm border-2 p-6 shadow-[6px_6px_0_var(--primary)]">
+      <h1 className="mb-1 text-5xl">Log in</h1>
       <p className="mb-6 text-sm text-muted">Welcome back. Pick up where you left off.</p>
       <form
         className="flex flex-col gap-4"
@@ -75,8 +75,8 @@ export function RegisterForm() {
   } = useForm<RegisterValues>({ resolver: zodResolver(registerSchema) });
 
   return (
-    <Card className="w-full max-w-sm">
-      <h1 className="mb-1 text-xl font-semibold">Create an account</h1>
+    <Card className="w-full max-w-sm border-2 p-6 shadow-[6px_6px_0_var(--primary)]">
+      <h1 className="mb-1 text-5xl">Create an account</h1>
       <p className="mb-6 text-sm text-muted">Plan your training and log every set.</p>
       <form
         className="flex flex-col gap-4"

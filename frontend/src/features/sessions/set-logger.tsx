@@ -76,7 +76,7 @@ function AddSetForm({ sessionId, group, mode }: { sessionId: number; group: Exer
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-2 border-t border-border pt-3" aria-label={`Log a set of ${group.exerciseName}`}>
+    <form onSubmit={submit} noValidate className="flex flex-col gap-2 border-t border-rule pt-3" aria-label={`Log a set of ${group.exerciseName}`}>
       <FormError error={add.error} />
       <div className="flex items-end gap-2">
         <SetFields mode={mode} value={input} errors={errors} onChange={setInput} />
@@ -106,7 +106,7 @@ function SetRow({ sessionId, set }: { sessionId: number; set: SessionSet }) {
         <form
           noValidate
           aria-label={`Edit set ${set.setNumber}`}
-          className="flex flex-col gap-2 rounded-md bg-border/30 p-3"
+          className="flex flex-col gap-2 border border-dashed border-border bg-rule p-3"
           onSubmit={(event) => {
             event.preventDefault();
             const parsed = parseSetInput(mode, input);
@@ -136,8 +136,8 @@ function SetRow({ sessionId, set }: { sessionId: number; set: SessionSet }) {
   return (
     <li className="flex items-center justify-between gap-2 py-1.5">
       <span>
-        <span className="mr-3 inline-block w-12 text-sm text-muted">Set {set.setNumber}</span>
-        <span className="font-medium">{describeSet(set)}</span>
+        <span className="label mr-3 inline-block w-14">Set {set.setNumber}</span>
+        <span className="font-mono font-medium">{describeSet(set)}</span>
       </span>
       <span className="flex gap-1">
         <Button variant="ghost" size="sm" aria-label={`Edit set ${set.setNumber}`} onClick={() => setEditing(true)}>
@@ -169,14 +169,14 @@ export function ExerciseSection({ sessionId, group }: { sessionId: number; group
   return (
     <Card className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-medium">{group.exerciseName}</h2>
-        <p className={cn("text-sm", done ? "font-medium text-success" : "text-muted")}>
+        <h2 className="text-2xl">{group.exerciseName}</h2>
+        <p className={cn("font-mono text-xs uppercase tracking-wider", done ? "font-semibold text-success" : "text-muted")}>
           {target ? `Target ${formatTarget(target)} · ${group.sets.length}/${target.targetSets} sets` : `${group.sets.length} ${group.sets.length === 1 ? "set" : "sets"}`}
         </p>
       </div>
 
       {group.sets.length > 0 && (
-        <ul className="divide-y divide-border" aria-label={`${group.exerciseName} sets`}>
+        <ul className="divide-y divide-rule" aria-label={`${group.exerciseName} sets`}>
           {group.sets.map((set) => (
             <SetRow key={set.id} sessionId={sessionId} set={set} />
           ))}
