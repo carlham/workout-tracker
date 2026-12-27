@@ -6,6 +6,8 @@ import type { NextConfig } from "next";
 const API_URL = process.env.API_URL ?? "http://localhost:8080";
 
 const nextConfig: NextConfig = {
+  // Stops `next dev` from generating an AGENTS.md in the project
+  agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
