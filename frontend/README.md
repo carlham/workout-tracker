@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Workout Tracker frontend
 
-## Getting Started
+Next.js (App Router) + React + TypeScript + Tailwind CSS client for the Spring Boot API in the repository root.
 
-First, run the development server:
+## Running locally
+
+Start the backend first (see the root README), then:
 
 ```bash
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The browser only talks to this app. Requests to `/api/*` are proxied to the backend by a Next.js rewrite
+(`API_URL`, default `http://localhost:8080`; see `.env.example`). That keeps the `SameSite=Strict` refresh-token
+cookie first-party and means the backend needs no CORS configuration.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The refresh cookie is marked `Secure`. Chrome and Firefox accept it on `http://localhost`; Safari does not, so
+use another browser for local development or serve the app over HTTPS.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Vitest unit tests |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/           routes: (auth) login/register, (app) everything behind the sign-in gate
+├── features/      one folder per area: auth, exercises, templates, sessions, dashboard
+│                  (queries, forms, schemas and components)
+├── components/    ui/ primitives (button, field, dialog, toast…) and layout/
+└── lib/api/       typed API client, endpoint functions, error types
+```
 
-## Deploy on Vercel
+## Design decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Access token in memory only.** It is never written to `localStorage`. On page load the app trades the HttpOnly
+  refresh cookie for a new access token. A 401 triggers one refresh and a retry.
+- **One refresh at a time.** Refresh tokens rotate and work once; reuse revokes every session. Concurrent callers share a
+  single request, and the Web Locks API serialises refreshes across tabs.
+- **TanStack Query** for server state, with mutations invalidating the affected query keys.
+- **react-hook-form + zod** for forms, with schemas mirroring the backend's validation. Server validation errors are shown too.
+- **Client-rendered behind the gate.** Signed-in pages need the user's token, so they render in the browser
+  (`instant = false` opts them out of Next's instant-navigation validation).
+- **Design tokens** live in `src/app/globals.css`; restyling the app mostly means editing those CSS variables.

@@ -35,6 +35,17 @@ Then open **http://localhost:8080/swagger-ui.html** and try it out:
 2. `POST /api/auth/login` with the same details and copy the `accessToken` from the response
 3. Click **Authorize**, paste the token, and every other endpoint is unlocked
 
+## Frontend
+
+A Next.js app in [`frontend/`](frontend) covers every endpoint: accounts, the exercise library, templates,
+live and retroactive workout logging, and history. With the backend running:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Then open **http://localhost:3000**. See [frontend/README.md](frontend/README.md) for details.
+
 ## API overview
 
 | Area | Endpoints |
@@ -130,5 +141,4 @@ They need to log in again afterwards, since the role is stored in the access tok
 
 ## Roadmap
 
-- A Next.js frontend for logging workouts and browsing history
-- Progress per exercise over time (e.g. heaviest set and estimated one-rep max)
+- Progress per exercise in the frontend (charts are not built yet)
