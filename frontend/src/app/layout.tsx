@@ -9,7 +9,7 @@ const body = IBM_Plex_Sans({ variable: "--font-body", subsets: ["latin"], weight
 const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: { default: "Workout Tracker", template: "%s · Workout Tracker" },
+  title: { default: "Workout Tracker", template: "%s | Workout Tracker" },
   description: "Plan workouts, log every set and keep track of your training.",
 };
 
